@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Estudante</title>
+</head>
+
+<body>
+
+    <h2>Editar Estudante</h2>
+
+    <form action="{{ url_for('atualizar_estudante', codigo=estudante.codigo) }}" method="POST">
+
+        <label>Nome:</label>
+        <input type="text" name="nome" value="{{ estudante.nome_completo }}" required>
+
+        <br><br>
+
+        <label>Nota:</label>
+        <input type="number" step="0.1" name="nota" value="{{ estudante.media }}" required>
+
+        <br><br>
+
+        <label>Observação:</label>
+        <textarea name="observacao">{{ estudante.comentario }}</textarea>
+
+        <br><br>
+
+        <button type="submit">
+            Salvar Alterações
+        </button>
+
+        <a href="{{ url_for('inicio') }}">
+            Cancelar
+        </a>
+
+    </form>
+
+</body>
+
+</html>
